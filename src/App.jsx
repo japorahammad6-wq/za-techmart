@@ -449,6 +449,61 @@ function ShopApp() {
     loadProducts()
   }, [])
 
+  const isOverlayOpen = Boolean(
+    selectedProduct || cartOpen || checkoutOpen || mobileMenuOpen || orderSuccess || zoomImage
+  )
+
+  useEffect(() => {
+    if (!isOverlayOpen) return
+
+    const scrollY = window.scrollY
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyStyle = {
+      overflow: document.body.style.overflow,
+      position: document.body.style.position,
+      top: document.body.style.top,
+      left: document.body.style.left,
+      right: document.body.style.right,
+      width: document.body.style.width,
+    }
+
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
+    document.body.style.width = '100%'
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyStyle.overflow
+      document.body.style.position = prevBodyStyle.position
+      document.body.style.top = prevBodyStyle.top
+      document.body.style.left = prevBodyStyle.left
+      document.body.style.right = prevBodyStyle.right
+      document.body.style.width = prevBodyStyle.width
+      window.scrollTo(0, scrollY)
+    }
+  }, [isOverlayOpen])
+
+  useEffect(() => {
+    if (!isOverlayOpen) return
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Escape') return
+      if (zoomImage) setZoomImage(null)
+      else if (orderSuccess) setOrderSuccess(null)
+      else if (selectedProduct) setSelectedProduct(null)
+      else if (checkoutOpen) setCheckoutOpen(false)
+      else if (mobileMenuOpen) setMobileMenuOpen(false)
+      else if (cartOpen) setCartOpen(false)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOverlayOpen, zoomImage, orderSuccess, selectedProduct, checkoutOpen, mobileMenuOpen, cartOpen])
+
   const loadProducts = async () => {
     setLoadingProducts(true)
     const { data, error } = await supabase
@@ -792,7 +847,7 @@ function ShopApp() {
       </div>
 
       {/* HEADER */}
-      <header className="glass-header sticky top-0 z-40 border-b border-slate-200/90 shadow-xs">
+      <header className="bg-white relative z-40 border-b border-slate-200/90 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
           <div className="flex items-center justify-between gap-3 sm:gap-6">
             {/* Mobile Menu Toggle Button */}
@@ -932,12 +987,12 @@ function ShopApp() {
 
       {/* MOBILE DRAWER NAV */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[120] lg:hidden">
+        <div className="fixed inset-0 z-[120] lg:hidden overscroll-contain">
           <div
             onClick={() => setMobileMenuOpen(false)}
             className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
           />
-          <div className="absolute left-0 top-0 bottom-0 w-4/5 max-w-xs bg-white text-slate-900 shadow-2xl p-6 flex flex-col justify-between animate-slide-up">
+          <div className="absolute left-0 top-0 bottom-0 w-4/5 max-w-xs bg-white text-slate-900 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto overscroll-contain animate-slide-up">
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-slate-100">
                 <div className="flex items-center gap-2.5">
@@ -1447,7 +1502,7 @@ function ShopApp() {
 
       {/* CART DRAWER */}
       {cartOpen && (
-        <div className="fixed inset-0 z-[100]">
+        <div className="fixed inset-0 z-[100] overscroll-contain">
           <div
             onClick={() => setCartOpen(false)}
             className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
@@ -1468,7 +1523,7 @@ function ShopApp() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 custom-scrollbar overscroll-contain">
               {cart.length === 0 ? (
                 <div className="text-center py-20">
                   <div className="text-6xl">🛒</div>
@@ -1561,8 +1616,8 @@ function ShopApp() {
 
       {/* CHECKOUT MODAL */}
       {checkoutOpen && (
-        <div className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
-          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden animate-slide-up">
+        <div className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center overscroll-contain">
+          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden animate-slide-up my-auto">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <div>
                 <h2 className="text-xl font-black text-slate-900">Checkout</h2>
@@ -1836,11 +1891,11 @@ function ShopApp() {
       {/* PRODUCT QUICK VIEW MODAL WITH REVIEWS TAB */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-[140] bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5"
+          className="fixed inset-0 z-[140] bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5 overscroll-contain"
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl custom-scrollbar animate-slide-up"
+            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl custom-scrollbar animate-slide-up overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             {/* MODAL HEADER */}
