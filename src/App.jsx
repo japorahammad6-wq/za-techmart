@@ -233,7 +233,7 @@ function ProductSkeletonGrid() {
       {Array.from({ length: 10 }).map((_, idx) => (
         <div
           key={idx}
-          className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden flex flex-col justify-between"
+          className="glass-card-blue border border-white/80 rounded-2xl overflow-hidden flex flex-col justify-between"
         >
           <div>
             <div className="h-36 sm:h-48 skeleton-shimmer" />
@@ -907,13 +907,19 @@ function ShopApp() {
   const activeSlide = (heroSlides && heroSlides[currentSlide]) || defaultHeroSlides[0]
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+    <div className="min-h-screen glass-page-bg text-slate-900 font-sans antialiased relative overflow-x-hidden">
+      {/* AMBIENT SOFT BLUE/INDIGO MESH GLOW FOR GLASSMORPHISM */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-blue-300/25 blur-3xl" />
+        <div className="absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-indigo-300/20 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-sky-300/25 blur-3xl" />
+      </div>
 
       {/* TOP ANNOUNCEMENT TICKER BAR */}
-      <div className="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white text-xs py-2 px-4 font-bold overflow-hidden shadow-xs">
+      <div className="relative z-10 bg-gradient-to-r from-blue-700/95 via-indigo-700/95 to-blue-800/95 backdrop-blur-md text-white text-xs py-2 px-4 font-bold overflow-hidden shadow-xs border-b border-white/15">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 overflow-hidden flex-1">
-            <span className="bg-white text-blue-800 text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full shrink-0 shadow-xs">
+            <span className="bg-white/95 text-blue-800 text-[10px] uppercase font-black px-2.5 py-0.5 rounded-full shrink-0 shadow-xs">
               ANNOUNCEMENT
             </span>
             <div className="overflow-hidden flex-1 relative flex items-center w-full">
@@ -929,14 +935,14 @@ function ShopApp() {
         </div>
       </div>
 
-      {/* HEADER */}
-      <header className="bg-white relative z-40 border-b border-slate-200/90 shadow-xs">
+      {/* HEADER (Non-sticky Frosted Glass) */}
+      <header className="glass-header relative z-40 border-b border-white/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
           <div className="flex items-center justify-between gap-3 sm:gap-6">
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 transition border border-slate-200"
+              className="lg:hidden glass-pill p-2 rounded-xl text-slate-700 hover:bg-blue-50/70 transition border border-white/80 active:scale-95"
               aria-label="Open menu"
             >
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -974,7 +980,7 @@ function ShopApp() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search Arduino, ESP32, Sensors, MCB, Relay..."
-                className="w-full bg-slate-100/90 border border-slate-200/90 text-slate-900 placeholder-slate-400 rounded-2xl py-2.5 pl-11 pr-10 outline-none focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 text-sm transition"
+                className="w-full glass-pill border border-blue-100/90 text-slate-900 placeholder-slate-400 rounded-2xl py-2.5 pl-11 pr-10 outline-none focus:bg-white/95 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 text-sm transition"
               />
               <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 flex items-center">
                 <RenderIcon icon={siteIcons.search} fallback="🔍" className="w-4 h-4" />
@@ -982,7 +988,7 @@ function ShopApp() {
               {search && (
                 <button
                   onClick={() => setSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center hover:bg-slate-300"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200/80 text-slate-600 text-xs font-bold flex items-center justify-center hover:bg-slate-300"
                 >
                   ✕
                 </button>
@@ -1017,7 +1023,7 @@ function ShopApp() {
                   setCategory('All')
                   document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="relative p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:border-red-300 hover:text-red-500 transition bg-white flex items-center justify-center"
+                className="glass-pill relative p-2.5 rounded-xl border border-white/80 text-slate-600 hover:border-red-300 hover:text-red-500 transition flex items-center justify-center active:scale-95"
                 title="Wishlist"
               >
                 <RenderIcon icon={siteIcons.wishlist} fallback="❤️" className="w-5 h-5" />
@@ -1031,14 +1037,14 @@ function ShopApp() {
               {/* Cart button */}
               <button
                 onClick={() => setCartOpen(true)}
-                className={`btn-shine relative bg-blue-600 hover:bg-blue-700 active:scale-95 text-white px-3.5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-md shadow-blue-500/20 flex items-center gap-2 ${
+                className={`btn-shine relative bg-blue-600/90 hover:bg-blue-700 backdrop-blur-md border border-blue-400/40 active:scale-95 text-white px-3.5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 shadow-md shadow-blue-500/25 flex items-center gap-2 ${
                   cartBump ? 'animate-cart-bump' : ''
                 }`}
               >
                 <RenderIcon icon={siteIcons.cart} fallback="🛒" className="w-5 h-5" />
                 <span className="hidden sm:inline">Cart</span>
                 {totalCartCount > 0 && (
-                  <span className="bg-white text-blue-700 text-xs font-black px-2 py-0.5 rounded-full shadow-xs transition-transform">
+                  <span className="bg-white/95 text-blue-700 text-xs font-black px-2 py-0.5 rounded-full shadow-xs transition-transform">
                     {totalCartCount}
                   </span>
                 )}
@@ -1053,7 +1059,7 @@ function ShopApp() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search Arduino, Sensors, Electrical..."
-              className="w-full bg-slate-100 border border-slate-200 rounded-xl py-2.5 pl-10 pr-9 outline-none text-slate-900 text-sm focus:bg-white focus:border-blue-500"
+              className="w-full glass-pill border border-blue-100/90 rounded-xl py-2.5 pl-10 pr-9 outline-none text-slate-900 text-sm focus:bg-white/95 focus:border-blue-500"
             />
             <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-slate-400">
               🔍
@@ -1061,7 +1067,7 @@ function ShopApp() {
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-xs font-bold flex items-center justify-center"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 text-slate-600 text-xs font-bold flex items-center justify-center"
               >
                 ✕
               </button>
@@ -1075,9 +1081,9 @@ function ShopApp() {
         <div className="fixed inset-0 z-[120] lg:hidden overscroll-contain">
           <div
             onClick={() => setMobileMenuOpen(false)}
-            className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
+            className="absolute inset-0 bg-slate-900/55 backdrop-blur-sm animate-fade-in"
           />
-          <div className="absolute left-0 top-0 bottom-0 w-4/5 max-w-xs bg-white text-slate-900 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto overscroll-contain animate-slide-in-left">
+          <div className="absolute left-0 top-0 bottom-0 w-4/5 max-w-xs glass-modal text-slate-900 shadow-2xl p-6 flex flex-col justify-between overflow-y-auto overscroll-contain animate-slide-in-left">
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-slate-100">
                 <div className="flex items-center gap-2.5">
@@ -1194,7 +1200,7 @@ function ShopApp() {
                   setCategory(activeSlide.categoryJump || 'All')
                   document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })
                 }}
-                className="btn-shine bg-blue-600 hover:bg-blue-500 active:scale-95 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition-all duration-200 shadow-2xl shadow-blue-600/50 hover:scale-105 flex items-center gap-2 border border-white/20 backdrop-blur-md"
+                className="btn-shine glass-hero-btn hover:brightness-110 active:scale-95 text-white px-4 sm:px-6 py-2 sm:py-3 rounded-2xl font-extrabold text-xs sm:text-sm transition-all duration-200 hover:scale-105 flex items-center gap-2"
               >
                 <span>{activeSlide.btnText || 'Shop Now →'}</span>
               </button>
@@ -1203,7 +1209,7 @@ function ShopApp() {
             {/* PREVIOUS SLIDE ARROW BUTTON */}
             <button
               onClick={() => setCurrentSlide((prev) => (prev <= 0 ? heroSlides.length - 1 : prev - 1))}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-blue-600 hover:scale-110 active:scale-95 text-white flex items-center justify-center font-black text-lg sm:text-xl border border-white/20 transition-all duration-200 shadow-lg z-20 backdrop-blur-xs opacity-80 group-hover:opacity-100"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-900/35 hover:bg-blue-600/80 hover:scale-110 active:scale-95 text-white flex items-center justify-center font-black text-lg sm:text-xl border border-white/25 transition-all duration-200 shadow-lg z-20 backdrop-blur-md opacity-80 group-hover:opacity-100"
               aria-label="Previous slide"
             >
               ‹
@@ -1212,20 +1218,20 @@ function ShopApp() {
             {/* NEXT SLIDE ARROW BUTTON */}
             <button
               onClick={() => setCurrentSlide((prev) => (prev + 1) % heroSlides.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black/40 hover:bg-blue-600 hover:scale-110 active:scale-95 text-white flex items-center justify-center font-black text-lg sm:text-xl border border-white/20 transition-all duration-200 shadow-lg z-20 backdrop-blur-xs opacity-80 group-hover:opacity-100"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-900/35 hover:bg-blue-600/80 hover:scale-110 active:scale-95 text-white flex items-center justify-center font-black text-lg sm:text-xl border border-white/25 transition-all duration-200 shadow-lg z-20 backdrop-blur-md opacity-80 group-hover:opacity-100"
               aria-label="Next slide"
             >
               ›
             </button>
 
             {/* SLIDER DOTS INDICATORS */}
-            <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 flex gap-1.5 bg-black/40 px-2.5 py-1.5 rounded-full border border-white/10 backdrop-blur-xs">
+            <div className="absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-20 flex gap-1.5 bg-slate-900/35 px-2.5 py-1.5 rounded-full border border-white/20 backdrop-blur-md">
               {heroSlides.map((s, idx) => (
                 <button
                   key={s.id || idx}
                   onClick={() => setCurrentSlide(idx)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    currentSlide === idx ? 'w-6 bg-blue-500' : 'w-2 bg-white/50 hover:bg-white/80'
+                    currentSlide === idx ? 'w-6 bg-blue-400' : 'w-2 bg-white/50 hover:bg-white/80'
                   }`}
                   aria-label={`Slide ${idx + 1}`}
                 />
@@ -1236,7 +1242,7 @@ function ShopApp() {
       </section>
 
       {/* CATEGORY BAR */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
+      <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
             {siteTexts.categoriesTitle || 'Browse Categories'}
@@ -1255,8 +1261,8 @@ function ShopApp() {
                 onClick={() => setCategory(cat.name)}
                 className={`group btn-shine px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all duration-200 ease-out active:scale-95 ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30 font-black -translate-y-0.5'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:bg-blue-50/40 hover:-translate-y-0.5'
+                    ? 'bg-blue-600/90 backdrop-blur-md border border-blue-400/50 text-white shadow-lg shadow-blue-500/30 font-black -translate-y-0.5'
+                    : 'glass-pill border border-white/85 text-slate-700 hover:border-blue-300 hover:bg-blue-50/70 hover:-translate-y-0.5'
                 }`}
               >
                 <span className={`inline-flex transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
@@ -1270,9 +1276,9 @@ function ShopApp() {
       </section>
 
       {/* PRODUCT SECTION */}
-      <section id="products" className="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20">
+      <section id="products" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20">
         {/* FILTER & ADVANCED PRICE CONTROL BAR */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 mb-8 shadow-xs flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+        <div className="glass-surface rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">
               {category === 'All' ? 'Popular Products' : category}
@@ -1284,7 +1290,7 @@ function ShopApp() {
 
           <div className="flex flex-wrap items-center gap-4">
             {/* Price Filter Slider */}
-            <div className="flex items-center gap-2 text-xs font-bold bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl">
+            <div className="flex items-center gap-2 text-xs font-bold bg-white/70 backdrop-blur-sm border border-blue-100/90 px-3.5 py-2 rounded-xl">
               <span className="text-slate-500">Max Price:</span>
               <span className="font-black text-blue-600">৳{formatPrice(maxPriceFilter)}</span>
               <input
@@ -1303,8 +1309,8 @@ function ShopApp() {
               onClick={() => setStockOnly(!stockOnly)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all duration-200 active:scale-95 ${
                 stockOnly
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-700 font-extrabold'
-                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                  ? 'bg-emerald-50/90 border-emerald-300 text-emerald-700 font-extrabold'
+                  : 'bg-white/70 backdrop-blur-sm border-blue-100/90 text-slate-600 hover:bg-white/95'
               }`}
             >
               {stockOnly ? '✓ In Stock Only' : 'Show Out of Stock'}
@@ -1314,7 +1320,7 @@ function ShopApp() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-blue-500 transition"
+              className="bg-white/70 backdrop-blur-sm border border-blue-100/90 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 outline-none focus:border-blue-500 transition"
             >
               <option value="popular">Sort: Featured</option>
               <option value="price-low">Price: Low to High</option>
@@ -1343,7 +1349,7 @@ function ShopApp() {
         {loadingProducts ? (
           <ProductSkeletonGrid />
         ) : filteredProducts.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-3xl p-12 text-center max-w-lg mx-auto animate-fade-in">
+          <div className="glass-surface rounded-3xl p-12 text-center max-w-lg mx-auto animate-fade-in">
             <div className="text-6xl">🔍</div>
             <h3 className="text-xl font-black text-slate-900 mt-4">
               No products found
@@ -1357,7 +1363,7 @@ function ShopApp() {
                 setSearch('')
                 setMaxPriceFilter(10000)
               }}
-              className="btn-shine mt-6 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-md transition"
+              className="btn-shine mt-6 bg-blue-600/90 hover:bg-blue-700 active:scale-95 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-md transition"
             >
               View All Products
             </button>
@@ -1381,15 +1387,15 @@ function ShopApp() {
                   key={`${category}-${product.id}`}
                   delayIndex={idx % 5}
                   onClick={() => setSelectedProduct(product)}
-                  className="group bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:border-blue-300 hover:shadow-[0_16px_36px_-12px_rgba(37,99,235,0.22)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
+                  className="group glass-card-blue border border-white/85 ring-1 ring-blue-100/70 rounded-2xl overflow-hidden hover:border-blue-300 hover:shadow-[0_16px_36px_-12px_rgba(37,99,235,0.24)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
                 >
                   <div>
                     {/* IMAGE CONTAINER */}
-                    <div className="relative h-36 sm:h-48 bg-gradient-to-br from-slate-50 to-slate-100/80 flex items-center justify-center overflow-hidden p-3">
+                    <div className="relative h-36 sm:h-48 bg-gradient-to-br from-blue-50/60 via-white/50 to-indigo-50/60 flex items-center justify-center overflow-hidden p-3 border-b border-white/70">
                       <ProductImage product={product} />
 
                       {discount > 0 && (
-                        <span className="absolute top-2.5 left-2.5 bg-red-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-xs">
+                        <span className="absolute top-2.5 left-2.5 bg-red-500/95 backdrop-blur-xs text-white text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-xs">
                           -{discount}%
                         </span>
                       )}
@@ -1399,7 +1405,7 @@ function ShopApp() {
                           e.stopPropagation()
                           toggleWishlist(product.id)
                         }}
-                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-sm hover:scale-110 active:scale-90 transition ${
+                        className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/80 backdrop-blur-md border border-white/90 shadow-sm flex items-center justify-center text-sm hover:scale-110 active:scale-90 transition ${
                           isWishlisted ? 'animate-heart-pop' : ''
                         }`}
                       >
@@ -1482,7 +1488,7 @@ function ShopApp() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-slate-950 text-slate-400 border-t border-slate-900">
+      <footer className="relative z-10 bg-slate-950/95 backdrop-blur-md text-slate-400 border-t border-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             <div>
@@ -1619,10 +1625,10 @@ function ShopApp() {
         <div className="fixed inset-0 z-[100] overscroll-contain">
           <div
             onClick={() => setCartOpen(false)}
-            className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs animate-fade-in"
+            className="absolute inset-0 bg-slate-900/55 backdrop-blur-sm animate-fade-in"
           />
-          <div className="absolute right-0 top-0 bottom-0 h-full w-full sm:w-[420px] bg-white shadow-2xl flex flex-col animate-slide-in-right">
-            <div className="flex items-center justify-between p-5 border-b border-slate-100">
+          <div className="absolute right-0 top-0 bottom-0 h-full w-full sm:w-[420px] glass-modal shadow-2xl flex flex-col animate-slide-in-right">
+            <div className="flex items-center justify-between p-5 border-b border-white/70 bg-white/40">
               <div>
                 <h2 className="text-lg font-black text-slate-900">Your Cart</h2>
                 <p className="text-xs text-slate-500">
@@ -1631,7 +1637,7 @@ function ShopApp() {
               </div>
               <button
                 onClick={() => setCartOpen(false)}
-                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition active:scale-90"
+                className="w-9 h-9 rounded-xl bg-white/75 border border-white/90 hover:bg-white text-slate-600 font-bold transition active:scale-90"
               >
                 ✕
               </button>
@@ -1652,9 +1658,9 @@ function ShopApp() {
                 cart.map((item) => (
                   <div
                     key={item.id}
-                    className="border border-slate-200/90 rounded-2xl p-4 bg-slate-50/50 flex gap-3 items-center transition hover:border-blue-200 hover:bg-white"
+                    className="border border-white/85 rounded-2xl p-4 bg-white/65 backdrop-blur-sm flex gap-3 items-center transition hover:border-blue-300 hover:bg-white/85 shadow-xs"
                   >
-                    <div className="w-16 h-16 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
+                    <div className="w-16 h-16 bg-white/80 border border-white/90 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden">
                       <ProductImage product={item} />
                     </div>
 
@@ -1669,7 +1675,7 @@ function ShopApp() {
                       <div className="flex items-center gap-2 mt-2">
                         <button
                           onClick={() => decreaseQuantity(item.id)}
-                          className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-black text-xs hover:bg-slate-100 active:scale-90 transition"
+                          className="w-7 h-7 rounded-lg bg-white/85 border border-slate-200/80 text-slate-700 font-black text-xs hover:bg-white active:scale-90 transition"
                         >
                           −
                         </button>
@@ -1678,7 +1684,7 @@ function ShopApp() {
                         </span>
                         <button
                           onClick={() => increaseQuantity(item.id)}
-                          className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-black text-xs hover:bg-slate-100 active:scale-90 transition"
+                          className="w-7 h-7 rounded-lg bg-white/85 border border-slate-200/80 text-slate-700 font-black text-xs hover:bg-white active:scale-90 transition"
                         >
                           +
                         </button>
@@ -1698,7 +1704,7 @@ function ShopApp() {
             </div>
 
             {cart.length > 0 && (
-              <div className="border-t border-slate-100 p-5 bg-white space-y-3">
+              <div className="border-t border-white/75 p-5 bg-white/65 backdrop-blur-md space-y-3">
                 <div className="flex justify-between text-xs text-slate-500">
                   <span>Subtotal</span>
                   <span className="font-bold text-slate-900">৳{formatPrice(cartSubtotal)}</span>
@@ -1711,14 +1717,14 @@ function ShopApp() {
                   </span>
                 </div>
 
-                <div className="flex justify-between text-base font-black text-slate-900 border-t border-slate-100 pt-2">
+                <div className="flex justify-between text-base font-black text-slate-900 border-t border-blue-100/80 pt-2">
                   <span>Estimated Total</span>
                   <span className="text-blue-600">৳{formatPrice(cartTotal)}</span>
                 </div>
 
                 <button
                   onClick={openCheckout}
-                  className="btn-shine w-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white py-3.5 rounded-2xl font-black text-sm transition-all duration-200 shadow-lg shadow-blue-500/25"
+                  className="btn-shine w-full bg-blue-600/95 hover:bg-blue-700 active:scale-95 text-white py-3.5 rounded-2xl font-black text-sm transition-all duration-200 shadow-lg shadow-blue-500/25"
                 >
                   Proceed to Checkout →
                 </button>
@@ -1730,9 +1736,9 @@ function ShopApp() {
 
       {/* CHECKOUT MODAL */}
       {checkoutOpen && (
-        <div className="fixed inset-0 z-[110] bg-slate-900/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center overscroll-contain">
-          <div className="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden animate-modal-pop my-auto">
-            <div className="flex items-center justify-between p-5 border-b border-slate-100">
+        <div className="fixed inset-0 z-[110] bg-slate-900/55 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center overscroll-contain">
+          <div className="w-full max-w-2xl glass-modal rounded-3xl shadow-2xl overflow-hidden animate-modal-pop my-auto">
+            <div className="flex items-center justify-between p-5 border-b border-white/75 bg-white/45">
               <div>
                 <h2 className="text-xl font-black text-slate-900">Checkout</h2>
                 <p className="text-xs text-slate-500">Complete your delivery address and payment details</p>
@@ -1958,15 +1964,15 @@ function ShopApp() {
 
       {/* ORDER CONFIRMATION MODAL */}
       {orderSuccess && (
-        <div className="fixed inset-0 z-[150] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4 overscroll-contain">
-          <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7 text-center animate-modal-pop">
+        <div className="fixed inset-0 z-[150] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
+          <div className="w-full max-w-md glass-modal rounded-3xl shadow-2xl p-7 text-center animate-modal-pop">
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-black">
               ✓
             </div>
             <h2 className="text-2xl font-black text-slate-900 mt-4">Order Placed!</h2>
             <p className="text-xs text-slate-500 mt-1">Thank you for ordering from ZA TechMart.</p>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mt-5 text-left text-xs space-y-2">
+            <div className="bg-white/75 border border-white/90 rounded-2xl p-4 mt-5 text-left text-xs space-y-2 shadow-xs">
               <div className="flex justify-between">
                 <span className="text-slate-500">Order Number</span>
                 <span className="font-black text-slate-900">{orderSuccess.orderNumber}</span>
@@ -1975,7 +1981,7 @@ function ShopApp() {
                 <span className="text-slate-500">Payment</span>
                 <span className="font-bold text-slate-900">{orderSuccess.paymentMethod}</span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2 text-sm font-black">
+              <div className="flex justify-between border-t border-blue-100/80 pt-2 text-sm font-black">
                 <span>Total Amount</span>
                 <span className="text-blue-600">৳{formatPrice(orderSuccess.total)}</span>
               </div>
@@ -1993,7 +1999,7 @@ function ShopApp() {
               </button>
               <button
                 onClick={() => setOrderSuccess(null)}
-                className="flex-1 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 py-3 rounded-xl font-bold text-xs transition"
+                className="flex-1 bg-white/80 hover:bg-white border border-white/90 active:scale-95 text-slate-700 py-3 rounded-xl font-bold text-xs transition"
               >
                 Close
               </button>
@@ -2005,15 +2011,15 @@ function ShopApp() {
       {/* PRODUCT QUICK VIEW MODAL WITH REVIEWS TAB */}
       {selectedProduct && (
         <div
-          className="fixed inset-0 z-[140] bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-5 overscroll-contain animate-fade-in"
+          className="fixed inset-0 z-[140] bg-slate-900/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 overscroll-contain animate-fade-in"
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl custom-scrollbar animate-slide-up sm:animate-modal-pop overscroll-contain"
+            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-modal rounded-t-3xl sm:rounded-3xl shadow-2xl custom-scrollbar animate-slide-up sm:animate-modal-pop overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
             {/* MODAL HEADER */}
-            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white border-b border-slate-100">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/80 backdrop-blur-md border-b border-white/80">
               {/* TABS */}
               <div className="flex items-center gap-2">
                 <button
@@ -2040,7 +2046,7 @@ function ShopApp() {
 
               <button
                 onClick={() => setSelectedProduct(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition active:scale-90"
+                className="w-8 h-8 rounded-full bg-white/80 border border-white/90 hover:bg-white text-slate-600 font-bold text-xs transition active:scale-90"
               >
                 ✕
               </button>
@@ -2051,7 +2057,7 @@ function ShopApp() {
               <div className="grid md:grid-cols-2 gap-6 p-5 sm:p-7">
                 {/* LEFT: IMAGE & GALLERY */}
                 <div>
-                  <div className="relative bg-slate-50 border border-slate-200/80 rounded-2xl h-64 sm:h-80 flex items-center justify-center overflow-hidden p-4">
+                  <div className="relative bg-white/65 border border-white/90 rounded-2xl h-64 sm:h-80 flex items-center justify-center overflow-hidden p-4 shadow-xs">
                     {selectedImage ? (
                       <img
                         src={selectedImage}
