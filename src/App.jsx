@@ -219,10 +219,25 @@ function RevealProductCard({ children, delayIndex = 0, className = '', onClick }
       ref={cardRef}
       onClick={onClick}
       style={!staggerDone ? { transitionDelay: `${Math.min(delayIndex * 45, 180)}ms` } : undefined}
-      className={`reveal-card ${visible ? 'is-visible' : ''} ${className}`}
+      className={`relative reveal-card ${visible ? 'is-visible' : ''} ${className}`}
     >
       {children}
     </div>
+  )
+}
+
+/** Renders an animated rotating neon border beam and glow halo around its parent container. */
+function NeonBorderRing({ large = false, speed = '4.5s', delay = '0s', className = '' }) {
+  const style = { '--neon-speed': speed, '--neon-delay': delay }
+  return (
+    <>
+      <span aria-hidden="true" style={style} className={`neon-border-glow ${className}`} />
+      <span
+        aria-hidden="true"
+        style={style}
+        className={`neon-border-ring ${large ? 'neon-border-ring-lg' : ''} ${className}`}
+      />
+    </>
   )
 }
 
@@ -1151,7 +1166,8 @@ function ShopApp() {
       {/* HERO CAROUSEL / FULL-WIDTH SLEEK BANNER SLIDER */}
       <section className="relative z-10 overflow-hidden text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 relative z-10">
-          <div className="relative w-full h-44 sm:h-64 md:h-72 lg:h-[310px] rounded-3xl overflow-hidden border border-cyan-400/30 shadow-[0_0_45px_-10px_rgba(34,211,238,0.28)] bg-slate-950 group">
+          <div className="relative w-full h-44 sm:h-64 md:h-72 lg:h-[310px] rounded-3xl overflow-hidden border border-cyan-400/25 shadow-[0_0_45px_-10px_rgba(34,211,238,0.32)] bg-slate-950 group">
+            <NeonBorderRing large speed="5s" />
             
             {/* LAYERED BANNER SLIDES WITH SMOOTH CROSSFADE & ZOOM */}
             {(heroSlides && heroSlides.length > 0 ? heroSlides : defaultHeroSlides).map((slide, idx) => {
@@ -1259,16 +1275,17 @@ function ShopApp() {
               <button
                 key={cat.name}
                 onClick={() => setCategory(cat.name)}
-                className={`group btn-shine px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all duration-200 ease-out active:scale-95 ${
+                className={`group relative btn-shine px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 shrink-0 transition-all duration-200 ease-out active:scale-95 ${
                   isActive
                     ? 'bg-gradient-to-r from-blue-600/95 to-cyan-500/90 backdrop-blur-md border border-cyan-300/60 text-white shadow-[0_0_22px_rgba(34,211,238,0.45)] font-black -translate-y-0.5'
                     : 'glass-pill border border-cyan-400/20 text-slate-200 hover:border-cyan-400/65 hover:text-cyan-300 hover:shadow-[0_0_18px_rgba(34,211,238,0.22)] hover:-translate-y-0.5'
                 }`}
               >
-                <span className={`inline-flex transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
+                {isActive && <NeonBorderRing speed="3.5s" />}
+                <span className={`relative z-10 inline-flex transition-transform duration-200 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`}>
                   <RenderIcon icon={cat.icon} fallback="✨" className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
-                <span>{cat.name}</span>
+                <span className="relative z-10">{cat.name}</span>
               </button>
             )
           })}
@@ -1278,7 +1295,8 @@ function ShopApp() {
       {/* PRODUCT SECTION */}
       <section id="products" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-20">
         {/* FILTER & ADVANCED PRICE CONTROL BAR */}
-        <div className="glass-surface rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+        <div className="relative overflow-hidden glass-surface rounded-2xl p-4 sm:p-5 mb-8 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5">
+          <NeonBorderRing speed="6.5s" />
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-white">
               {category === 'All' ? 'Popular Products' : category}
@@ -1387,8 +1405,13 @@ function ShopApp() {
                   key={`${category}-${product.id}`}
                   delayIndex={idx % 5}
                   onClick={() => setSelectedProduct(product)}
-                  className="group glass-card-blue border border-cyan-400/20 rounded-2xl overflow-hidden hover:border-cyan-400/75 hover:shadow-[0_0_28px_-4px_rgba(34,211,238,0.45),0_14px_30px_-10px_rgba(37,99,235,0.5)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
+                  className="group glass-card-blue border border-cyan-400/20 rounded-2xl overflow-hidden hover:border-cyan-400/80 hover:shadow-[0_0_30px_-4px_rgba(34,211,238,0.48),0_14px_30px_-10px_rgba(37,99,235,0.5)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
                 >
+                  <NeonBorderRing
+                    speed="5.2s"
+                    delay={`${-((idx % 5) * 1.05)}s`}
+                    className="opacity-65 group-hover:opacity-100 transition-opacity duration-300"
+                  />
                   <div>
                     {/* IMAGE CONTAINER */}
                     <div className="relative h-36 sm:h-48 bg-gradient-to-br from-slate-900/90 via-blue-950/60 to-slate-950/90 flex items-center justify-center overflow-hidden p-3 border-b border-cyan-400/15">
@@ -1737,7 +1760,8 @@ function ShopApp() {
       {/* CHECKOUT MODAL */}
       {checkoutOpen && (
         <div className="fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center overscroll-contain">
-          <div className="w-full max-w-2xl glass-modal text-slate-100 rounded-3xl shadow-2xl overflow-hidden animate-modal-pop my-auto">
+          <div className="relative w-full max-w-2xl glass-modal text-slate-100 rounded-3xl shadow-2xl overflow-hidden animate-modal-pop my-auto">
+            <NeonBorderRing large speed="5.5s" />
             <div className="flex items-center justify-between p-5 border-b border-cyan-400/20 bg-slate-950/45">
               <div>
                 <h2 className="text-xl font-black text-white">Checkout</h2>
@@ -1965,7 +1989,8 @@ function ShopApp() {
       {/* ORDER CONFIRMATION MODAL */}
       {orderSuccess && (
         <div className="fixed inset-0 z-[150] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overscroll-contain">
-          <div className="w-full max-w-md glass-modal text-slate-100 rounded-3xl shadow-2xl p-7 text-center animate-modal-pop">
+          <div className="relative overflow-hidden w-full max-w-md glass-modal text-slate-100 rounded-3xl shadow-2xl p-7 text-center animate-modal-pop">
+            <NeonBorderRing large speed="4.5s" />
             <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-3xl font-black shadow-[0_0_24px_rgba(16,185,129,0.4)]">
               ✓
             </div>
@@ -2015,11 +2040,12 @@ function ShopApp() {
           onClick={() => setSelectedProduct(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto glass-modal text-slate-100 rounded-t-3xl sm:rounded-3xl shadow-2xl custom-scrollbar animate-slide-up sm:animate-modal-pop overscroll-contain"
+            className="relative w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden glass-modal text-slate-100 rounded-t-3xl sm:rounded-3xl shadow-2xl animate-slide-up sm:animate-modal-pop overscroll-contain"
             onClick={(e) => e.stopPropagation()}
           >
+            <NeonBorderRing large speed="5s" />
             {/* MODAL HEADER */}
-            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-slate-950/80 backdrop-blur-md border-b border-cyan-400/20">
+            <div className="relative z-10 shrink-0 flex items-center justify-between px-5 py-3.5 bg-slate-950/80 backdrop-blur-md border-b border-cyan-400/20">
               {/* TABS */}
               <div className="flex items-center gap-2">
                 <button
@@ -2052,6 +2078,7 @@ function ShopApp() {
               </button>
             </div>
 
+            <div className="flex-1 overflow-y-auto custom-scrollbar overscroll-contain">
             {/* TAB 1: OVERVIEW */}
             {modalTab === 'overview' ? (
               <div className="grid md:grid-cols-2 gap-6 p-5 sm:p-7">
@@ -2240,6 +2267,7 @@ function ShopApp() {
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
       )}
