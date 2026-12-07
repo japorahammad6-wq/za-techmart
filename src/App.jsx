@@ -226,12 +226,14 @@ function RevealProductCard({ children, delayIndex = 0, className = '', onClick }
   )
 }
 
-/** Renders an animated rotating neon border beam and glow halo around its parent container. */
-function NeonBorderRing({ large = false, speed = '4.5s', delay = '0s', className = '' }) {
+/** Renders an animated rotating neon border beam and optional glow halo around its parent container. */
+function NeonBorderRing({ large = false, glow = false, speed = '6.5s', delay = '0s', className = '' }) {
   const style = { '--neon-speed': speed, '--neon-delay': delay }
   return (
     <>
-      <span aria-hidden="true" style={style} className={`neon-border-glow ${className}`} />
+      {(glow || large) && (
+        <span aria-hidden="true" style={style} className={`neon-border-glow ${className}`} />
+      )}
       <span
         aria-hidden="true"
         style={style}
@@ -572,7 +574,7 @@ function ShopApp() {
       document.body.style.left = prevBodyStyle.left
       document.body.style.right = prevBodyStyle.right
       document.body.style.width = prevBodyStyle.width
-      window.scrollTo(0, scrollY)
+      window.scrollTo({ top: scrollY, behavior: 'instant' })
     }
   }, [isOverlayOpen])
 
@@ -923,11 +925,11 @@ function ShopApp() {
 
   return (
     <div className="min-h-screen glass-page-bg text-slate-100 font-sans antialiased relative overflow-x-hidden">
-      {/* AMBIENT NEON CYAN & ROYAL BLUE GLOW ORBS */}
+      {/* AMBIENT NEON CYAN & ROYAL BLUE GLOW ORBS (Pre-feathered radial gradients for zero scroll lag) */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <div className="neon-orb-pulse absolute -top-28 -left-24 w-[420px] h-[420px] rounded-full bg-cyan-500/20 blur-[110px]" />
-        <div className="neon-orb-pulse absolute top-1/3 -right-28 w-[460px] h-[460px] rounded-full bg-blue-600/25 blur-[120px]" style={{ animationDelay: '2.5s' }} />
-        <div className="neon-orb-pulse absolute -bottom-32 left-1/4 w-[420px] h-[420px] rounded-full bg-indigo-500/20 blur-[110px]" style={{ animationDelay: '4.5s' }} />
+        <div className="ambient-glow-cyan absolute -top-44 -left-40 w-[640px] h-[640px] rounded-full" />
+        <div className="ambient-glow-blue absolute top-1/4 -right-44 w-[700px] h-[700px] rounded-full" />
+        <div className="ambient-glow-indigo absolute -bottom-48 left-1/4 w-[640px] h-[640px] rounded-full" />
       </div>
 
       {/* TOP ANNOUNCEMENT TICKER BAR */}
@@ -1167,7 +1169,7 @@ function ShopApp() {
       <section className="relative z-10 overflow-hidden text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 relative z-10">
           <div className="relative w-full h-44 sm:h-64 md:h-72 lg:h-[310px] rounded-3xl overflow-hidden border border-cyan-400/25 shadow-[0_0_45px_-10px_rgba(34,211,238,0.32)] bg-slate-950 group">
-            <NeonBorderRing large speed="5s" />
+            <NeonBorderRing large speed="7s" />
             
             {/* LAYERED BANNER SLIDES WITH SMOOTH CROSSFADE & ZOOM */}
             {(heroSlides && heroSlides.length > 0 ? heroSlides : defaultHeroSlides).map((slide, idx) => {
@@ -1185,7 +1187,7 @@ function ShopApp() {
                     <img
                       src={slide.image}
                       alt={slide.title || 'Hero Banner'}
-                      className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-102 ${
+                      className={`w-full h-full object-cover ${
                         isSlideActive ? 'animate-hero-zoom' : ''
                       }`}
                     />
@@ -1408,9 +1410,9 @@ function ShopApp() {
                   className="group glass-card-blue border border-cyan-400/20 rounded-2xl overflow-hidden hover:border-cyan-400/80 hover:shadow-[0_0_30px_-4px_rgba(34,211,238,0.48),0_14px_30px_-10px_rgba(37,99,235,0.5)] hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between"
                 >
                   <NeonBorderRing
-                    speed="5.2s"
-                    delay={`${-((idx % 5) * 1.05)}s`}
-                    className="opacity-65 group-hover:opacity-100 transition-opacity duration-300"
+                    speed="7.5s"
+                    delay={`${-((idx % 5) * 1.5)}s`}
+                    className="opacity-60 group-hover:opacity-100 transition-opacity duration-300 ease-out"
                   />
                   <div>
                     {/* IMAGE CONTAINER */}
